@@ -5,11 +5,11 @@ const bcrypt = require("bcryptjs");
 const cors = require("cors");
 const nodemailer = require("nodemailer");
 const app = express();
-
+require('dotenv').config()
 // Middleware
 app.use(cors());
 app.use(express.json());
-
+const port=process.env.port || 5000
 // MongoDB Connection
 mongoose.connect("mongodb+srv://fsdfsdffsdfsdf:fsdfsdffsdfsdf@cluster0.tdvqyht.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0")
   .then(() => console.log("MongoDB Connected"))
