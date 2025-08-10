@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .status-pending {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+        .section-divider {
+            border-top: 1px solid #e5e7eb;
+            margin: 1.5rem 0;
+        }
+        .file-link {
+            color: #3b82f6;
+            text-decoration: underline;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .file-link:hover {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-800">Application Details</h1>
+                <p class="text-gray-600">Detailed view of franchise application</p>
+            </div>
+          
+        </div>
+
+        <!-- Main Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Personal Information Card -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 card-hover">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h2 class="text-xl font-semibold text-gray-800 flex items-center gap-2">
+                                <i class="fas fa-user text-blue-500"></i>
+                                Personal Information
+                            </h2>
+                            <span class="text-sm text-gray-500">Application #VL-915770</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">Full Name</p>
+                                <p class="font-medium" id="fullName">zxczc</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Father/Husband Name</p>
+                                <p class="font-medium" id="fatherHusbandName">zxczx</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Date of Birth</p>
+                                <p class="font-medium" id="dateOfBirth">10 Aug 2025</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Gender</p>
+                                <p class="font-medium" id="gender">Male</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Nationality</p>
+                                <p class="font-medium" id="nationality">zxczx</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Marital Status</p>
+                                <p class="font-medium" id="maritalStatus">Single</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information Card -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 card-hover">
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 flex items-center gap-2 mb-4">
+                            <i class="fas fa-address-book text-blue-500"></i>
+                            Contact Information
+                        </h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">Mobile Number</p>
+                                <p class="font-medium" id="mobileNumber">zxczxc</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Alternate Mobile</p>
+                                <p class="font-medium" id="alternateMobileNumber">zczczx</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Email</p>
+                                <p class="font-medium" id="email">zxczxcz</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Preferred Communication</p>
+                                <p class="font-medium" id="preferredCommunication">Email</p>
+                            </div>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <h3 class="text-lg font-medium text-gray-700 mb-3">Residential Address</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">Street</p>
+                                <p class="font-medium" id="residentialStreet">zxczxc</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">City</p>
+                                <p class="font-medium" id="residentialCity">zxczxcz</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">District</p>
+                                <p class="font-medium" id="residentialDistrict">zxczxcz</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">State</p>
+                                <p class="font-medium" id="residentialState">xczxczxcz</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Pin Code</p>
+                                <p class="font-medium" id="residentialPinCode">xczxczxczxc</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Business Information Card -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 card-hover">
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 flex items-center gap-2 mb-4">
+                            <i class="fas fa-briefcase text-blue-500"></i>
+                            Business Information
+                        </h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">Business Type</p>
+                                <p class="font-medium" id="businessType">Private Ltd</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">GST Number</p>
+                                <p class="font-medium" id="gstNumber">zczxczx</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Number of Employees</p>
+                                <p class="font-medium" id="numberOfEmployees">3</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Staff Count</p>
+                                <p class="font-medium" id="staffCount">4</p>
+                            </div>
+                        </div>
+
+                        <div class="section-divider"></div>
+
+                        <h3 class="text-lg font-medium text-gray-700 mb-3">Office Address</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="text-sm text-gray-500">Address</p>
+                                <p class="font-medium" id="officeAddress">cvxvxc</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">City</p>
+                                <p class="font-medium" id="officeCity">zzxczx</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">District</p>
+                                <p class="font-medium" id="officeDistrict">zczxc</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">State</p>
+                                <p class="font-medium" id="officeState">czxczx</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Pin Code</p>
+                                <p class="font-medium" id="officePinCode">zcx</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-6">
+                <!-- Franchise Details Card -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 card-hover">
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 flex items-center gap-2 mb-4">
+                            <i class="fas fa-store text-blue-500"></i>
+                            Franchise Details
+                        </h2>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <p class="text-sm text-gray-500">Franchise Pin Code</p>
+                                <p class="font-medium" id="franchisePinCode">vxvxv</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Premises Ownership</p>
+                                <p class="font-medium" id="premisesOwnership">Own</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Total Space (sq ft)</p>
+                                <p class="font-medium" id="totalSpace">33</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Parking Facility</p>
+                                <p class="font-medium" id="parkingFacility">Yes</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Office Setup</p>
+                                <p class="font-medium" id="officeSetup">Fully Furnished</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Investment Capacity</p>
+                                <p class="font-medium" id="investmentCapacity">₹10-20 Lakhs</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Investment Source</p>
+                                <p class="font-medium" id="investmentSource">Business Partner</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Expected Revenue</p>
+                                <p class="font-medium" id="expectedRevenue">54</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents Card -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 card-hover">
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 flex items-center gap-2 mb-4">
+                            <i class="fas fa-file-alt text-blue-500"></i>
+                            Documents
+                        </h2>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <p class="text-sm text-gray-500">PAN Card</p>
+                                <a href="#" class="file-link" id="panCardLink">
+                                    <i class="fas fa-file-pdf"></i> View
+                                </a>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Aadhar Card</p>
+                                <a href="#" class="file-link" id="aadharCardLink">
+                                    <i class="fas fa-file-image"></i> View
+                                </a>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Passport</p>
+                                <a href="#" class="file-link" id="passportLink">
+                                    <i class="fas fa-file-image"></i> View
+                                </a>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">GST Certificate</p>
+                                <a href="#" class="file-link" id="gstCertificateLink">
+                                    <i class="fas fa-file-image"></i> View
+                                </a>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Business Proof</p>
+                                <a href="#" class="file-link" id="businessProofLink">
+                                    <i class="fas fa-file-image"></i> View
+                                </a>
+                            </div>
+                            <div>
+                                <p class="text-sm text-gray-500">Cancelled Cheque</p>
+                                <a href="#" class="file-link" id="cancelledChequeLink">
+                                    <i class="fas fa-file-image"></i> View
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Card -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 card-hover">
+                    <div class="p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 flex items-center gap-2 mb-4">
+                            <i class="fas fa-history text-blue-500"></i>
+                            Timeline
+                        </h2>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-3">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center">
+                                        <i class="fas fa-check text-blue-500 text-xs"></i>
+                                    </div>
+                                    <div class="w-px h-10 bg-gray-200 mt-1"></div>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-800">Application Submitted</p>
+                                    <p class="text-xs text-gray-500" id="dateOfApplication">10 Aug 2025, 06:58 AM</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex flex-col items-center">
+                                    <div class="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center">
+                                        <i class="fas fa-clock text-gray-400 text-xs"></i>
+                                    </div>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+    function getUrlParameter(name) {
+        name = name.replace(/[\[\]]/g, '\\$&');
+        const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)');
+        const results = regex.exec(window.location.href);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+    }
+ const applicationId = getUrlParameter('id');
+        // Fetch data from API
+        async function fetchApplicationData() {
+            try {
+                      const response = await fetch(`http://localhost:3000/api/applications/${applicationId}`);
+            const data = await response.json();
+           
+                populateData(data);
+            } catch (error) {
+                console.error('Error fetching application data:', error);
+            }
+        }
+const backendURL='http://localhost:3000'
+        // Populate data in the UI
+        function populateData(data) {
+            // Personal Information
+            document.getElementById('fullName').textContent = data.fullName;
+            document.getElementById('fatherHusbandName').textContent = data.fatherHusbandName;
+            document.getElementById('dateOfBirth').textContent = formatDate(data.dateOfBirth);
+            document.getElementById('gender').textContent = data.gender;
+            document.getElementById('nationality').textContent = data.nationality;
+            document.getElementById('maritalStatus').textContent = data.maritalStatus;
+
+            // Contact Information
+            document.getElementById('mobileNumber').textContent = data.mobileNumber;
+            document.getElementById('alternateMobileNumber').textContent = data.alternateMobileNumber;
+            document.getElementById('email').textContent = data.email;
+            document.getElementById('preferredCommunication').textContent = data.preferredCommunication;
+            document.getElementById('residentialStreet').textContent = data.residentialStreet;
+            document.getElementById('residentialCity').textContent = data.residentialCity;
+            document.getElementById('residentialDistrict').textContent = data.residentialDistrict;
+            document.getElementById('residentialState').textContent = data.residentialState;
+            document.getElementById('residentialPinCode').textContent = data.residentialPinCode;
+
+            // Business Information
+            document.getElementById('businessType').textContent = data.businessType;
+            document.getElementById('gstNumber').textContent = data.gstNumber;
+            document.getElementById('numberOfEmployees').textContent = data.numberOfEmployees;
+            document.getElementById('staffCount').textContent = data.staffCount;
+            document.getElementById('officeAddress').textContent = data.officeAddress;
+            document.getElementById('officeCity').textContent = data.officeCity;
+            document.getElementById('officeDistrict').textContent = data.officeDistrict;
+            document.getElementById('officeState').textContent = data.officeState;
+            document.getElementById('officePinCode').textContent = data.officePinCode;
+
+            // Franchise Details
+            document.getElementById('franchisePinCode').textContent = data.franchisePinCode;
+            document.getElementById('premisesOwnership').textContent = data.premisesOwnership;
+            document.getElementById('totalSpace').textContent = data.totalSpace;
+            document.getElementById('parkingFacility').textContent = data.parkingFacility;
+            document.getElementById('officeSetup').textContent = data.officeSetup;
+            document.getElementById('investmentCapacity').textContent = data.investmentCapacity;
+            document.getElementById('investmentSource').textContent = data.investmentSource;
+            document.getElementById('expectedRevenue').textContent = data.expectedRevenue;
+
+            // Documents
+            document.getElementById('panCardLink').href = `${backendURL}/${data.panCardPath}`  ;
+            document.getElementById('aadharCardLink').href =   `${backendURL}/${data.aadharCardPath}`      ;
+            document.getElementById('passportLink').href =  `${backendURL}/${data.passportPath}`  ;
+            document.getElementById('gstCertificateLink').href =`${backendURL}/${data.gstCertificatePath}`  ;
+            document.getElementById('businessProofLink').href = `${backendURL}/${data.businessProofPath}`  ;
+            document.getElementById('cancelledChequeLink').href = `${backendURL}/${data.cancelledChequePath}`  ;
+
+            // Timeline
+            document.getElementById('dateOfApplication').textContent = formatDateTime(data.dateOfApplication);
+        }
+
+        // Format date to readable format
+        function formatDate(dateString) {
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            return new Date(dateString).toLocaleDateString('en-US', options);
+        }
+
+        // Format date and time to readable format
+        function formatDateTime(dateString) {
+            const date = new Date(dateString);
+            const options = { 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            };
+            return date.toLocaleDateString('en-US', options);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', fetchApplicationData);
+    </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valmo Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+  <div class="bg-white p-8 rounded-lg shadow-md w-96">
+    <div class="text-center mb-6">
+      <h1 class="text-3xl font-bold text-blue-600">Valmo</h1>
+      <p class="text-gray-600">Logistics Management System</p>
+    </div>
+    
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label class="block mb-2">Login As:</label>
+        <div class="flex gap-2 mb-4">
+          <button type="button" id="agentBtn" class="flex-1 py-2 bg-blue-600 text-white rounded">
+            Agent
+          </button>
+          <button type="button" id="adminBtn" class="flex-1 py-2 bg-gray-200 rounded">
+            Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- Agent field (always visible) -->
+      <div id="agentField">
+        <label class="block mb-1">Mobile Number:</label>
+        <input type="text" id="mobile" class="w-full p-2 border rounded" placeholder="Enter mobile number">
+      </div>
+
+      <!-- Admin fields (hidden by default) -->
+      <div id="adminFields" class="hidden">
+        <div>
+          <label class="block mb-1">Email:</label>
+          <input id="email"  class="w-full p-2 border rounded">
+        </div>
+        <div>
+          <label class="block mb-1">Password:</label>
+          <input type="password" id="password" class="w-full p-2 border rounded">
+        </div>
+      </div>
+
+      <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+        Login
+      </button>
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const agentBtn = document.getElementById('agentBtn');
+      const adminBtn = document.getElementById('adminBtn');
+      const agentField = document.getElementById('agentField');
+      const adminFields = document.getElementById('adminFields');
+      
+      // By default, agent login is selected
+      let isAgentLogin = true;
+      
+      // Switch to Agent
+      agentBtn.addEventListener('click', () => {
+        isAgentLogin = true;
+        agentField.classList.remove('hidden');
+        adminFields.classList.add('hidden');
+        agentBtn.classList.add('bg-blue-600', 'text-white');
+        agentBtn.classList.remove('bg-gray-200');
+        adminBtn.classList.add('bg-gray-200');
+        adminBtn.classList.remove('bg-blue-600', 'text-white');
+      });
+      
+      // Switch to Admin
+      adminBtn.addEventListener('click', () => {
+        isAgentLogin = false;
+        agentField.classList.add('hidden');
+        adminFields.classList.remove('hidden');
+        adminBtn.classList.add('bg-blue-600', 'text-white');
+        adminBtn.classList.remove('bg-gray-200');
+        agentBtn.classList.add('bg-gray-200');
+        agentBtn.classList.remove('bg-blue-600', 'text-white');
+      });
+
+      // Submit form
+ 
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  if (isAgentLogin) {
+    const mobile = document.getElementById('mobile').value.trim();
+    if (!mobile) {
+      alert("Please enter mobile number");
+      return;
+    }
+    // Redirect to agent page with mobile number
+    window.location.href = '/agentlog.html?id=' + encodeURIComponent(mobile);
+  } else {
+    // Admin login logic
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    if (!email || !password) {
+      alert("Please enter both email and password");
+      return;
+    }
+
+    const data = {
+      email: email,
+      password: password,
+      userType: 'admin'
+    };
+
+    try {
+      const response = await fetch('http://localhost:3000/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        localStorage.setItem('userType', result.userType);
+        localStorage.setItem('userId', result.userId);
+        window.location.href = '/admindash';
+      } else {
+        alert(result.message || 'Login failed');
+      }
+    } catch (error) {
+      console.error('Error during login:', error);
+      alert('Something went wrong. Please try again later.');
+    }
+  }
+});
+
+
+
+
+
+
+
+    });
+
+
+
+
+
+
+  </script>
+</body>
+</html>
